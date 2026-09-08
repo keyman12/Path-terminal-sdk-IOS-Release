@@ -4,6 +4,18 @@ Partner-facing notes for the compiled SDK distributed via the public release
 repo (`Path-terminal-sdk-IOS-Release`) as XCFrameworks. Add the release repo
 URL in Xcode's package manager; source stays private.
 
+## 2.0.1 — 2026-09-08
+
+**A tip chosen on a Clover machine was charged twice.** When the customer picked
+a tip on the Clover's own screen, the SDK sent Clover the sale total with the
+tip already inside it and the tip beside it as well. Clover adds the two, so a
+£5.00 sale with a £1.00 tip charged the card £7.00 while the till recorded
+£6.00 — found on a live Flex on 7 September. The SDK now sends the sale amount
+on its own with the tip beside it, and reads the amount Clover reports as the
+sale amount plus the tip. Any integration that takes tips on Clover should move
+to this release before its next tipped sale. Nothing changes in the SDK's
+surface.
+
 ## 2.0.0 — 2026-09-04
 
 iOS skips 1.8.0 and 1.9.0. Everything the Android SDK shipped in those two
