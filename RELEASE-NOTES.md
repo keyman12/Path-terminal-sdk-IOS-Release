@@ -4,6 +4,10 @@ Partner-facing notes for the compiled SDK distributed via the public release
 repo (`Path-terminal-sdk-IOS-Release`) as XCFrameworks. Add the release repo
 URL in Xcode's package manager; source stays private.
 
+## 2.0.2 — 2026-10-15 (awaiting tag)
+
+**A tip chosen on a Verifone machine with its receipts switched off was not recorded.** The SDK read what the machine took (the total and the tip) only off the receipt it hands back. A machine with receipts switched off hands back none, so the SDK reported the amount the till asked for: the card was debited the tip and the till never knew. Found on a VP100 with the Android SDK on 15 October 2026; the iOS adapter read the receipt the same way. The SDK now reads the payment's own approved total and gratuity when there is no receipt. Nothing changes in the SDK's surface.
+
 ## 2.0.1 — 2026-09-08
 
 **A tip chosen on a Clover machine was charged twice.** When the customer picked
